@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital orden – Ingeborg Gjøby Thom</title>
+<meta name="description" content="Case: innsikt om hvordan vi holder orden digitalt.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+body{margin:0}
+:root{
+  --wine:#601d2e; --cream:#f4f1e7; --sand:#f2e3b6;
+  --pink:#e6b0b0; --olive:#c2c08e; --blue:#aac0d8; --tan:#e1c39d;
+  --ink:#000; --text:#322f27; --purple:#bd9cf6;
+  --serif:"Abril Fatface",Georgia,serif; --sans:Inter,system-ui,sans-serif;
+  --wrap:1080px; --pad:max(100px, calc((100vw - 1080px)/2));
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.2 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4,h2.lv3,h3.lv4{font-family:var(--serif);font-weight:400;color:var(--wine);margin:0;letter-spacing:-.02em}
+p{margin:0 0 1.2em}p:last-child{margin-bottom:0}
+ul,ol{margin:.2em 0 0;padding-left:24px}
+.w{padding-inline:var(--pad)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:28px var(--pad) 0;height:84px}
+.logo{font-family:var(--serif);font-size:24px;color:var(--wine);text-decoration:none;letter-spacing:-.02em}
+.nav{display:flex;gap:47px;margin-right:20px}
+.nav a{font-weight:600;color:var(--wine);text-decoration:none;font-size:16px}
+.nav a:hover,.nav a:focus-visible{text-decoration:underline}
+.wave{display:block;width:100%;height:72px;margin-bottom:-1px}
+.wave svg{display:block;width:100%;height:100%}
+.btn{display:inline-flex;align-items:center;height:47px;padding:0 24px;border-radius:30px;font:600 16px var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.wine{background:var(--wine);color:var(--cream)}
+.btn.sand{background:var(--sand);color:var(--text)}
+.btn.line{border-color:var(--cream);color:var(--cream);background:none}
+.more{font-weight:600;color:var(--wine);text-decoration:underline;text-underline-offset:3px;display:inline-flex;gap:4px;align-items:center;font-size:16px}
+.more::after{content:"→";font-size:17px;line-height:1;text-decoration:none;display:inline-block}
+.tag{display:inline-flex;align-items:center;height:44px;padding:0 24px;border:1.5px solid var(--text);border-radius:30px;font-size:15px;color:var(--text)}
+.chip{display:inline-flex;align-items:center;height:40px;padding:0 24px;border-radius:30px;font-size:14px;color:var(--text);background:var(--sand)}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.ph{background:repeating-linear-gradient(45deg,#e9e3d3 0 12px,#e2dbc8 12px 24px);display:grid;place-items:center;color:#7a6f5c;font-size:14px;text-align:center;padding:12px}
+.foot{background:var(--wine);color:var(--cream);padding:100px var(--pad) 40px}
+.foot h2{color:var(--sand);font-size:48px;margin:0 0 26px 10px}
+.foot p{margin:0 0 30px 10px;line-height:1.2}
+.foot .btns{display:flex;gap:16px;flex-wrap:wrap;margin-left:10px}
+.foot hr{border:0;border-top:1px solid var(--sand);margin:58px 0 30px}
+.foot small{font-size:14px}
+.hero{display:grid;grid-template-columns:1fr 390px;gap:60px;align-items:center;padding:100px var(--pad) 120px calc(var(--pad) + 24px);padding-right:calc(var(--pad) + 8px)}
+.hero h1{font-size:72px;line-height:.95;margin-bottom:22px}
+.hero p{max-width:575px;margin-bottom:22px}
+.arch{position:relative;aspect-ratio:390/435}
+.arch .ph{position:absolute;inset:0;border-radius:200px 200px 16px 16px;border:2px solid var(--pink)}
+.star{position:absolute;fill:var(--wine)}
+.cases-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.cases-h h2{font-size:52px}
+.cases-h span{color:var(--wine);font-size:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.ccard{border-radius:24px;padding:24px 24px 30px;display:flex;flex-direction:column;align-items:flex-start;gap:0;text-decoration:none}
+.ccard .shot{width:100%;aspect-ratio:452/300;object-fit:cover;object-position:left top;margin-bottom:12px;background:#fff}
+.ccard .tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ccard h3,
+.ccard h2.lv3{font-size:26px;line-height:1.25;margin-bottom:12px}
+.ccard p{color:var(--text);font-size:15px;margin-bottom:12px}
+.quad{display:grid;grid-template-columns:150px 150px;width:300px;height:300px}
+.quad div{display:grid;place-items:center}
+.quad svg{width:120px;height:120px}
+.about{display:grid;grid-template-columns:300px 1fr;gap:50px;align-items:center;padding:100px var(--pad) 110px}
+.about h2{font-size:52px;margin-bottom:28px}
+.about p{font-size:17px;margin-bottom:22px}
+.ohero{display:grid;grid-template-columns:500px 1fr;gap:105px;align-items:center;padding:110px var(--pad) 86px}
+.oval{position:relative;aspect-ratio:500/620}
+.oval .ph{position:absolute;inset:0;border-radius:250px/260px;border:2px solid var(--blue)}
+.ohero h1{font-size:68px;line-height:1;margin-bottom:18px}
+.rule{border:0;border-top:1px solid var(--wine);margin:0}
+.two{display:grid;grid-template-columns:350px 1fr;gap:41px;padding-top:58px}
+.two h2{font-size:48px;margin-top:8px}
+.carry{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border:2px solid var(--wine);border-radius:22px;padding:28px 30px;margin:30px 0 60px}
+.carry h3,
+.carry h2.lv3{font-size:24px}
+.carry .chips{display:flex;gap:18px;flex-wrap:wrap}
+.traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.trait{border-radius:22px;padding:28px 30px 30px;color:var(--text)}
+.trait svg{width:50px;height:50px;fill:var(--wine);margin-bottom:12px}
+.trait h3,
+.trait h2.lv3{font-size:24px;margin-bottom:22px}
+.trait p{line-height:1.2}
+.thrive{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:48px 0}
+.thrive>div{border-top:2px solid var(--wine);padding-top:12px;color:var(--text)}
+.thrive b{color:var(--wine);font-size:14px;display:block;margin-bottom:14px}
+.thrive h3,
+.thrive h2.lv3{font-size:24px;margin-bottom:16px}
+.note{display:flex;gap:20px;align-items:center;background:var(--pink);border-radius:22px;padding:30px 30px;color:var(--text);margin-bottom:50px}
+.note svg{flex:none;width:50px;height:50px;fill:var(--wine)}
+.mt{display:grid;grid-template-columns:1fr 548px;gap:30px;padding:56px 0 80px}
+.mt h2{font-size:48px}
+.mt h4,
+.mt h3.lv4{font:600 16px var(--sans);color:#000;margin:0 0 12px;letter-spacing:0}
+.mt .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.chip.g{background:var(--olive)}.chip.b{background:var(--blue)}
+.outside{display:grid;grid-template-columns:1fr 430px;gap:25px;align-items:center;padding:70px var(--pad) 90px calc(var(--pad) + 100px);padding-right:calc(var(--pad) + 100px)}
+.outside h2{font-size:48px;margin-bottom:22px}
+.outside p{color:var(--wine)}
+.outside .ph{aspect-ratio:430/450;border-radius:20px}
+.chero{padding:52px var(--pad) 0}
+.chero h1{font-size:72px;line-height:.97;margin-bottom:20px;max-width:1080px}
+.chero .frame{height:500px;overflow:hidden;border-radius:22px 22px 0 0}
+.chero .frame img{width:100%;height:100%;object-fit:cover;object-position:top}
+.meta{display:flex;gap:40px;justify-content:space-between;flex-wrap:wrap;padding:30px 0 28px;border-bottom:1px solid var(--wine)}
+.meta b{display:block;color:var(--wine);font-weight:600;margin-bottom:10px}
+.meta span{color:var(--text);display:block;line-height:1.2}
+.intro{display:grid;grid-template-columns:545px 1fr;gap:50px;align-items:center;padding:50px 0 70px}
+.short{background:var(--sand);border-radius:24px;padding:30px;color:var(--text)}
+.short svg{width:50px;height:50px;fill:var(--wine);margin-bottom:22px}
+.short h3,
+.short h2.lv3{font-size:24px;margin-bottom:24px}
+.chall h2{font-size:48px;margin-bottom:14px}
+.chall em.sub{display:block;margin-bottom:22px}
+.chall{color:var(--text)}
+.proc{padding:60px 0 50px}
+.proc h2{font-size:48px;margin-bottom:34px}
+.steps{display:grid;gap:20px;align-items:start;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.step{background:var(--cream);border-radius:22px;padding:30px;color:var(--text)}
+.step .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--text);background:var(--dot,var(--pink));margin-bottom:24px}
+.step h3,
+.step h2.lv3{font-size:24px;line-height:1.3;margin-bottom:22px}
+.step h3:last-child,
+.step h2.lv3:last-child{margin-bottom:0}
+.step.wide{grid-column:1/-1;background:var(--wine);color:var(--cream)}
+.step.wide h3,
+.step.wide h2.lv3{color:var(--cream)}
+.step.wide .n{background:var(--sand)}
+.flow{text-align:center;font-weight:600;font-size:20px;margin-top:32px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+.pics figure{margin:0}
+.pics img{width:100%;border-radius:16px}
+figcaption{color:var(--text);margin-top:10px}
+.sec{padding:60px 0}
+.sec h2{font-size:52px;margin-bottom:38px}
+.narrow{padding-inline:100px}
+.narrow h4,
+.narrow h3.lv4{font:600 16px var(--sans);color:var(--text);margin:0;letter-spacing:0}
+.narrow p{color:var(--text)}
+.found{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px}
+.found>div{border-top:2px solid var(--wine);padding-top:12px;color:var(--text)}
+.found h3,
+.found h2.lv3{font-size:24px;margin-bottom:12px;line-height:1.25}
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.learn>div{border-radius:22px;padding:30px;color:var(--text);background:var(--c)}
+.learn h3,
+.learn h2.lv3{font-size:24px;line-height:1.3;margin-bottom:22px}
+.sol{display:grid;grid-template-columns:530px 1fr;gap:20px;color:var(--text)}
+.sol img{border-radius:16px;margin-bottom:10px}
+.sol figure{margin:0 0 10px}
+.sol ol li{margin-bottom:20px}
+.next{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:center;padding:40px var(--pad) 60px}
+.next b{color:var(--wine);font-weight:600;display:block;margin-bottom:12px}
+.next h2{font-size:48px;line-height:1.35;margin-bottom:22px;max-width:620px}
+.next .thumb{aspect-ratio:3/2;border-radius:20px;border:1.5px solid var(--wine);overflow:hidden;background:#fff}
+.next .thumb img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin:30px 0}
+.box{background:var(--c,var(--blue));border-radius:24px;padding:30px;color:var(--text)}
+.box h3,
+.box h2.lv3{font-size:26px;margin-bottom:22px}
+.box ul{margin:0}
+table.ins{width:calc(100% - 46px);margin:30px 23px 8px;border-collapse:collapse;color:var(--text);font-size:15px}
+.ins th{background:var(--olive);font:400 22px/1.2 var(--serif);color:var(--wine);text-align:left;padding:22px 24px}
+.ins td,.ins th{border:1px solid var(--text)}
+.ins td{padding:14px 24px}
+.persona{position:relative;border:1px solid var(--wine);border-radius:22px;margin-top:30px;background:var(--cream)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:90px 56px 38px}
+.slide .who{font-size:24px;color:var(--wine);margin-bottom:6px}
+.slide h3,
+.slide h2.lv3{font-size:48px;margin-bottom:46px}
+.slide .lead{font-size:17px;color:var(--text);margin-bottom:60px}
+.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+.pcards>div{border-radius:12px;padding:20px 18px 24px;color:var(--text);font-size:17px;line-height:1.4}
+.pcards svg{width:40px;height:40px;fill:var(--wine)}
+.pcards h4,
+.pcards h3.lv4{font-size:26px;margin:10px 0 8px}
+.arr{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;border-radius:50%;border:1px solid var(--wine);display:grid;place-items:center;cursor:pointer;background:var(--cream);color:var(--wine);font-size:20px}
+.arr.l{left:-20px}.arr.r{right:-20px}
+.arr{cursor:default}
+.arr.on{background:var(--wine);color:var(--cream);cursor:pointer}
+.arr.on:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.slide-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:21px}
+.count{text-align:center;color:var(--text);font-size:15px;margin-top:8px}
+.transcript{margin:14px 0 10px;border:1px solid var(--wine);border-radius:16px;background:var(--cream);color:var(--text)}
+.transcript summary{cursor:pointer;padding:16px 24px;font-weight:600;color:var(--wine);list-style-position:inside}
+.transcript summary:focus-visible{outline:2px solid var(--wine);outline-offset:2px;border-radius:16px}
+.transcript .tbody{padding:4px 24px 24px;max-width:760px}
+.transcript section{padding:18px 0;border-top:1px solid rgba(96,29,46,.2)}
+.transcript .k{font-size:14px;color:var(--wine);margin:0 0 4px}
+.transcript h4,
+.transcript h3.lv4{font:400 24px/1.2 var(--serif);color:var(--wine);margin:0 0 10px}
+.transcript p{margin:0 0 10px}
+.transcript ul{margin:0 0 10px 20px}
+.transcript blockquote{margin:6px 0 0;padding-left:16px;border-left:3px solid var(--sand);font-style:italic}
+.transcript cite{display:block;font-style:normal;font-size:14px;margin-top:4px}
+
+.sketch{display:grid;grid-template-columns:178px 317px 1fr;gap:15px;margin-top:30px}
+.sketch img{width:100%;height:237px;object-fit:cover;border-radius:16px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:30px;justify-items:center;margin-top:30px;text-align:center}
+.ds{display:grid;grid-template-columns:484px 1fr;gap:30px;color:var(--text)}
+.ds h3,
+.ds h2.lv3{font-size:26px;margin:0 0 14px}
+.ds img{border-radius:20px;margin:16px 0 40px}
+.hifi{display:grid;grid-template-columns:1fr 525px;gap:30px;align-items:center;color:var(--text)}
+.hifi h2{font-size:52px;margin-bottom:28px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-bottom:30px}
+.tools .box{background:var(--tan)}
+.res{display:grid;grid-template-columns:450px 1fr 140px;gap:25px;align-items:end;margin:30px 0}
+.res img{border-radius:16px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none} }
+.rv,
+.btn{transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.wine:hover{background:#4a1523}
+.btn.line:hover{background:var(--cream);color:var(--wine)}
+.btn.sand:hover{background:#f8ecc8}
+.more::after{transition:transform .2s}
+.more:hover::after,.ccard:hover .more::after,.next:hover .more::after{transform:translateX(5px)}
+.ccard,.next{position:relative}
+.ccard .more::before,.next .more::before{content:"";position:absolute;inset:0;border-radius:24px}
+.ccard{transition:transform .3s ease}
+.ccard:hover,.ccard:focus-within{transform:translateY(-6px) rotate(-.4deg)}
+.ccard:nth-child(even):hover,.ccard:nth-child(even):focus-within{transform:translateY(-6px) rotate(.4deg)}
+.ccard .shot{transition:object-position 1.6s ease}
+.ccard:hover .shot{object-position:left 60%}
+.ccard .more:focus-visible{outline:none}.ccard:has(.more:focus-visible){outline:3px solid var(--wine);outline-offset:4px}
+.next .thumb{transition:transform .35s ease}
+.trait,.learn>div,.step,.box,.pcards>div{transition:transform .25s ease,box-shadow .25s ease}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media (max-width:1100px){
+  :root{--pad:5vw}
+  .hero,.ohero{grid-template-columns:1fr 1fr;gap:40px;padding-inline:var(--pad)}
+  .hero h1,.chero h1{font-size:56px}.ohero h1{font-size:52px}
+  .intro,.ds,.hifi,.sol,.mt,.two{grid-template-columns:1fr}
+  .narrow{padding-inline:0}
+  .outside{padding-inline:var(--pad)}
+  .steps{--n:3!important}
+}
+@media (max-width:760px){
+  .nav{gap:20px;margin:0}.logo{font-size:20px}
+  .hero,.ohero,.about,.outside,.next,.grid2,.traits,.thrive,.found,.learn,.boxes,.tools,.pics,.ba,.res,.sketch{grid-template-columns:1fr}
+  .hero{padding-top:40px}.hero .arch{max-width:330px;order:-1}
+  .hero h1,.chero h1,.ohero h1{font-size:42px}
+  .cases-h h2,.about h2,.sec h2,.proc h2,.chall h2,.two h2,.mt h2,.outside h2,.hifi h2,.next h2,.slide h3,.slide h2.lv3{font-size:36px}
+  .chero .frame{height:260px}
+  .steps{--n:1!important}
+  .pcards{grid-template-columns:1fr 1fr}
+  .slide{padding:40px 24px}
+  .ins th{font-size:16px;padding:12px}.ins td{padding:10px 12px}table.ins{width:100%;margin:20px 0}
+  .sketch img{height:200px}
+  .arr.l{left:-12px}.arr.r{right:-12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} }
+a.step{display:block;text-decoration:none}
+.page{min-height:100px}
+/* Tilgjengelighet */
+.skip{position:absolute;left:16px;top:-120px;z-index:100;background:var(--wine);color:var(--cream);padding:12px 22px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;border-radius:30px;font-weight:600;text-decoration:none}
+.skip:focus{top:16px;outline:3px solid var(--sand);outline-offset:2px}
+.page{position:relative}
+main{display:block}
+.foot :focus-visible,.step.wide :focus-visible{outline-color:var(--sand)}
+.logo,.nav a,.more{min-height:44px;display:inline-flex;align-items:center}
+.nav a{min-width:44px;justify-content:center}
+.arr{width:44px;height:44px}
+.arr[aria-disabled="true"]{cursor:default}
+@media (max-width:760px){
+.page{overflow-x:clip}
+.wave{height:34px}
+.oval{width:100%;max-width:240px}
+.oval .star{width:50px!important;left:6px!important;top:14px!important}
+.oval .star+.star{width:92px!important;left:auto!important;top:auto!important;right:-22px!important;bottom:8px!important}
+.meta{flex-direction:column;gap:0;padding:8px 0 16px}
+.meta>div{max-width:none!important;display:grid;grid-template-columns:118px 1fr;column-gap:14px;align-items:baseline;padding:7px 0}
+.meta b{margin-bottom:0}
+h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+.chero h1{font-size:31px}
+.next h2{font-size:30px}
+table.ins{table-layout:fixed;font-size:12.5px;hyphens:auto;overflow-wrap:break-word}
+.ins th{font-size:13px!important;padding:10px 6px!important}.ins td{padding:8px!important}
+.ins th:first-child{width:31%}
+.trio{grid-template-columns:repeat(3,1fr)!important;column-gap:8px!important;font-size:13px!important}
+.res .phone{margin-inline:auto}
+.tag{height:32px;padding:0 14px;font-size:13px;border-width:1.2px}
+.ccard .tags{gap:6px}
+img{margin-left:auto!important;margin-right:auto!important}
+.arch,.oval,.phone,.mac,figure{margin-left:auto!important;margin-right:auto!important}
+.hero .arch{max-width:170px!important;width:170px}
+.hero .arch .star{width:56px!important;top:-18px!important;right:-8px!important}
+.hero .arch .star+.star{width:30px!important;top:auto!important;right:auto!important;left:-22px!important;bottom:-18px!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<a class="skip" href="#innhold">Hopp til hovedinnhold</a>
+<header class="top" style="background:var(--olive)"><a class="logo" href="index.html">Ingeborg Gjøby Thom</a><nav class="nav"><a href="om-meg.html">Om meg</a><a href="#kontakt">Kontakt</a></nav></header>
+<main id="innhold" tabindex="-1"><div style="background:var(--olive)">
+    <div class="chero"><h1>Innsikt om hvordan vi holder orden digitalt</h1><div class="frame"><img decoding="async" src="bilder/digital-orden-affinity.webp" alt="Affinity mapping i FigJam: lapper mappet i grupper og sortert i innsikter"></div></div></div>
+  <div class="w">
+    <div class="meta"><div><b>Min rolle</b><span>Alt selv (individuelt)</span></div><div><b>Tidspunkt</b><span>Høsten 2026</span></div><div><b>Varighet</b><span>4 uker</span></div><div style="max-width:360px"><b>Metoder</b><span>Semistrukturerte intervjuer med observasjon, deskresearch, affinity mapping</span></div><div style="max-width:270px"><b>Verktøy</b><span>FigJam, Nettskjema, Figma Slides, Claude (se nedenfor)</span></div></div>
+    <div class="intro">
+      <div class="short"><svg viewBox="-1 -1 2 2" aria-hidden="true"><polygon points="0.000,-1.000 0.161,-0.388 0.707,-0.707 0.388,-0.161 1.000,0.000 0.388,0.161 0.707,0.707 0.161,0.388 0.000,1.000 -0.161,0.388 -0.707,0.707 -0.388,0.161 -1.000,0.000 -0.388,-0.161 -0.707,-0.707 -0.161,-0.388"></polygon></svg><h2 class="lv3">Kort fortalt</h2>
+        <p>Jeg undersøkte hvordan unge voksne holder orden på bilder, abonnementer, passord og andre digitale data, og hvordan de opplever det. Jeg intervjuet seks personer og lot dem vise meg hvordan de gjør det på telefonen. Deretter analyserte jeg svarene med affinity mapping og knyttet de til deskresearch.</p>
+        <p>Funnene peker på to behov som trekker i hver sin retning: Folk vil at orden skal være lettvint, men de vil samtidig ha kontroll. Det eneste de faktisk følger med på er pengene og de rydder først når noe utenfra presser dem.</p>
+        <p>Prosjektet endte i åtte innsikter, to hovedbehov og anbefalinger for videre designarbeid.</p></div>
+      <div class="chall"><h2>Utfordringen</h2><em class="sub">Skoleoppgave, tema: innsikt</em>
+        <p>De fleste vet at de burde ha bedre kontroll på sitt digitale liv. Likevel bruker én av fem samme passord nesten overalt, selv om to av tre mener det er risikabelt (NorSIS, 2026). En av fire betaler også for abonnementer de bruker lite (Forbrukerrådet, 2020).</p>
+        <p><b>Problemstilling:</b> Hvordan holder unge voksne orden på bilder, abonnementer, kontoer, passord og andre digitale data, og hvordan opplever de det?</p></div>
+    </div>
+  </div>
+  <div class="wave" style="background:#f2e3b6"><svg style="transform:scaleY(-1)" viewBox="0 0 1280 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,23 C21,29.0 43,35.8 64,41 C85,46.2 107,51.5 128,54 C149,56.5 171,57.2 192,56 C213,54.8 235,50.7 256,47 C277,43.3 299,37.8 320,34 C341,30.2 363,25.3 384,24 C405,22.7 427,23.8 448,26 C469,28.2 491,33.2 512,37 C533,40.8 555,45.7 576,49 C597,52.3 619,56.3 640,57 C661,57.7 683,56.2 704,53 C725,49.8 747,42.7 768,38 C789,33.3 811,27.2 832,25 C853,22.8 875,23.0 896,25 C917,27.0 939,32.5 960,37 C981,41.5 1003,47.5 1024,52 C1045,56.5 1067,62.7 1088,64 C1109,65.3 1131,63.2 1152,60 C1173,56.8 1195,50.0 1216,45 C1237,40.0 1259,35.0 1280,30 L1280,72 L0,72Z" fill="#f4f1e7"></path></svg></div>
+  <div class="w" style="background:var(--sand)"><div class="proc" style="--dot:var(--olive)"><h2>Prosessen</h2>
+    <div class="steps" style="--n:4">
+      <div class="step"><div class="n">1</div><h3>Problemstilling</h3><p>Avgrenset til unge voksne og definerte problemstilling og fire forskningsspørsmål.</p></div>
+      <div class="step"><div class="n">2</div><h3>Intervjuer med observasjon</h3><p>Seks deltakere i alderen 28–36 år. Hvert intervju hadde en «vis meg»-del der deltakeren viste hvordan hen gjør det på telefonen.</p></div>
+      <div class="step"><div class="n">3</div><h3>Affinity mapping</h3><p>Lappene ble gruppert nedenfra og opp på tvers av områdene, fordi de samme mønstrene gikk igjen enten det gjaldt bilder, passord eller abonnementer.</p></div>
+      <div class="step"><div class="n">4</div><h3>Deskresearch</h3><p>Jeg har sett på norske undersøkelser og forskning og brukt det til å vurdere hvor sterk hver innsikt er.</p></div>
+      <div class="step wide"><div class="n">5</div><h3>Innsikter og behov</h3><p>Gruppene ble samlet til innsikter som forklarer <em>hvorfor</em>, og deretter til to underliggende behov.</p></div>
+    </div>
+    <p class="flow">6 intervjuer → 201 lapper → 27 grupper → 8 innsikter → 2 behov</p>
+  </div></div>
+  <div class="wave" style="background:#f4f1e7"><svg style="transform:scaleY(-1)" viewBox="0 0 1280 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,62 C21,56.0 43,49.0 64,44 C85,39.0 107,34.5 128,32 C149,29.5 171,27.8 192,29 C213,30.2 235,35.3 256,39 C277,42.7 299,47.3 320,51 C341,54.7 363,59.7 384,61 C405,62.3 427,61.2 448,59 C469,56.8 491,51.8 512,48 C533,44.2 555,39.2 576,36 C597,32.8 619,29.5 640,29 C661,28.5 683,29.8 704,33 C725,36.2 747,43.5 768,48 C789,52.5 811,58.0 832,60 C853,62.0 875,61.8 896,60 C917,58.2 939,53.5 960,49 C981,44.5 1003,37.5 1024,33 C1045,28.5 1067,23.2 1088,22 C1109,20.8 1131,22.8 1152,26 C1173,29.2 1195,36.0 1216,41 C1237,46.0 1259,51.0 1280,56 L1280,72 L0,72Z" fill="#f2e3b6"></path></svg></div>
+  <div class="w">
+    <div class="sec narrow" style="padding-top:40px"><h2>Slik jobbet jeg</h2>
+      <h3 class="lv4">Intervjuene</h3><p>Jeg gjennomførte alle de seks intervjuene på litt over en uke og de fleste varte i rundt 30 minutter. Jeg valgte å ta med en observasjonsdel der deltakerne viste meg hvordan de gjør ting på telefonen, for eksempel hvordan de finner igjen et bestemt bilde. Slik fikk jeg se hva de faktisk gjorde, ikke bare hva de fortalte, siden digitale vaner er ikke alltid lette å forklare.</p>
+      <p>Jeg tok lydopptak av alle intervjuene og noterte fremgangsmåten deres under observasjonsdelen. Ett av intervjuene ble gjennomført digitalt. Der kunne deltakeren bare forklare hva de gjorde, ikke vise det.</p>
+      <h4>Analysen</h4><p>Jeg kodet lappene etter område, forskningsspørsmål og type, og ga hver deltaker sin egen farge. Da kunne jeg se hvor mange som sto bak hvert mønster. Lappene ble gruppert på tvers av områdene, fordi de samme mønstrene ofte gikk igjen enten det handlet om bilder, passord eller abonnementer. Gruppene beskrev <em>hva</em> deltakerne gjorde og følte, så jeg samlet dem til innsikter som forklarer <em>hvorfor</em>. Jeg begynte blant annet med de gruppene som hadde flest deltakere. Etter råd fra faglærer formulerte jeg til slutt behovet bak hver innsikt. Da så jeg at alle åtte innsiktene hørte inn under to hovedbehov.</p>
+      <h4>Deskresearch</h4><p>Jeg brukte deskresearch til å vurdere hvor sterk hver innsikt var. Noen fikk sterk støtte i deskresarch, mens innsikt 7 nesten ikke fikk noe støtte.</p>
+      <h4>Bruk av KI</h4><p>Jeg brukte KI som sparringspartner. Den laget førsteutkast til lappene fra de anonymiserte transkripsjonene og foreslo kilder. Jeg kontrollerte hver lapp mot transkripsjonen, leste alle kildene selv og gjorde grupperingen, innsiktene og vurderingene på egen hånd.</p></div>
+    <hr class="rule">
+    <div class="sec"><h2>Dette fant jeg ut</h2>
+      <p>To behov som trekker i hver sin retning:</p>
+      <div class="found" style="--n:2;margin:30px 0"><div><h3>Behov 1: Jeg vil at det skal være lettvint, kreve lite vedlikehold og skje når det passer.</h3></div><div><h3>Behov 2: Jeg vil ha kontroll og trygghet uten å måtte følge med hele tiden.</h3></div></div>
+      <p>Automatikk, som passordmanagere og skylagring, kan være med å løse det første behovet, men truer det andre. Deltakerne gir fra seg personvern for å slippe arbeidet uten at de egentlig er komfortable med det.</p>
+      <p>Under er presentasjon&nbsp;<span style="color: rgb(50, 47, 39)">«Et år i Ingrids digitale liv»</span>&nbsp;jeg laget i forbindelse med prosjektet. Den viser funnene mine gjennom den fiktive personaen Ingrid som er satt sammen av de seks deltakerne. Situasjonene bygger på det de fortalte.</p>
+      <div class="persona" role="region" aria-roledescription="karusell" aria-label="Presentasjon: Et år i Ingrids digitale liv">
+        <img loading="lazy" decoding="async" class="slide-img" src="bilder/ingrid-01.webp" alt="Lysbilde 1 av 11. Møt Ingrid, 31: Hun har styr på mye, men ikke alt"><img loading="lazy" decoding="async" hidden class="slide-img" src="bilder/ingrid-02.webp" alt="Lysbilde 2 av 11. Januar: Kortet går ut og alle abonnementene forsvinner"><img loading="lazy" decoding="async" hidden class="slide-img" src="bilder/ingrid-03.webp" alt="Lysbilde 3 av 11. Mars: Netflix hun ikke ser på"><img loading="lazy" decoding="async" hidden class="slide-img" src="bilder/ingrid-04.webp" alt="Lysbilde 4 av 11. Mai: Ryddekvelden som stadig utsettes"><img loading="lazy" decoding="async" hidden class="slide-img" src="bilder/ingrid-05.webp" alt="Lysbilde 5 av 11. Juni: Akkurat det feriebildet, et sted der inne"><img loading="lazy" decoding="async" hidden class="slide-img" src="bilder/ingrid-06.webp" alt="Lysbilde 6 av 11. August: Google har alt. Er det greit?"><img loading="lazy" decoding="async" hidden class="slide-img" src="bilder/ingrid-07.webp" alt="Lysbilde 7 av 11. Oktober: Trukket i et år uten å merke det"><img loading="lazy" decoding="async" hidden class="slide-img" src="bilder/ingrid-08.webp" alt="Lysbilde 8 av 11. November: Ny telefon, men alt ligger fortsatt spredt"><img loading="lazy" decoding="async" hidden class="slide-img" src="bilder/ingrid-09.webp" alt="Lysbilde 9 av 11. Desember: Black Friday, og avmeldingene som tar tid"><img loading="lazy" decoding="async" hidden class="slide-img" src="bilder/ingrid-10.webp" alt="Lysbilde 10 av 11. Hva er det Ingrid trenger? To behov som trekker hver sin vei"><img loading="lazy" decoding="async" hidden class="slide-img" src="bilder/ingrid-11.webp" alt="Lysbilde 11 av 11. Hvordan kan vi møte folk i øyeblikket det betyr noe, og gjøre det lett å handle?"><button class="arr l" data-dir="-1" aria-label="Forrige lysbilde" aria-disabled="true">←</button><button class="arr r on" data-dir="1" aria-label="Neste lysbilde" aria-disabled="false">→</button></div><p class="count" aria-live="polite"><span class="idx">1</span> av 11</p><details class="transcript"><summary>Les presentasjonen som tekst</summary><div class="tbody"><section><p class="k">1. Møt Ingrid, 31</p><h4>Hun har styr på mye, men ikke alt</h4><p>Ingrid er en sammensatt persona bygget på seks intervjuer med unge voksne (D1–D6).</p><ul><li><b>Passord:</b> Noen i Google passordmanager, resten i et notat på mobilen.</li><li><b>Abonnementer:</b> Husker de fleste. Tror hun.</li><li><b>Bilder:</b> Tusenvis, på tre forskjellige steder.</li><li><b>Oversikt:</b> Kun i nettbanken.</li></ul></section><section><p class="k">2. Januar</p><h4>Kortet går ut og alle abonnementene forsvinner</h4><p><b>I1: Rydding skjer når noe utenfra dytter, ikke etter plan.</b></p><p>Bankkortet til Ingrid går ut og dermed stopper alle abonnementene hennes. Det blir en fin anledning til å vurdere hvilke hun vil beholde, og hvilke hun ikke trenger lenger.</p><blockquote>«… da har man plutselig ikke tilgang til noe lenger, og det er egentlig ganske fint.»<cite>D3</cite></blockquote></section><section><p class="k">3. Mars</p><h4>Netflix hun ikke ser på</h4><p><b>I2: Rotet er kjent, men koster for lite til at det lønner seg å gjøre noe.</b></p><p>Ingrid slår på TV-en for å finne noe å se på. Hun ser Netflix-ikonet og kommer på at hun ikke har brukt abonnementet på over en måned. Hun vurderer å si det opp, men kommer frem til at hun ikke gidder å gjøre noe med det akkurat nå.</p><blockquote>«Og i det jeg tenker det så kanskje, kanskje jeg ikke burde ha det. Men så gidder jeg ikke å gjøre noe med det, hehe.»<cite>D3</cite></blockquote></section><section><p class="k">4. Mai</p><h4>Ryddekvelden som stadig utsettes</h4><p><b>I3: Orden føles godt, men belønningen kommer for sent.</b></p><p>Det er lenge siden Ingrid har gått gjennom bildene sine og overført dem til harddisken, selv om hun har tenkt på det lenge. Problemet er at det tar lang tid, og at hun må være hjemme mens det pågår. Det er jo godt når det er gjort, men det er bare det å komme i gang …</p><blockquote>«Når jeg kommer igang så er det jo greit nok, det er ikke sånn at jeg sitter og hater det liksom. Og så er det deilig å få det gjort og bli ferdig med det. Å få litt mer system.»<cite>D5</cite></blockquote></section><section><p class="k">5. Juni</p><h4>Akkurat det feriebildet, et sted der inne</h4><p><b>I4: Å finne igjen bygger på hukommelse og scrolling, mens mengden vokser.</b></p><p>Ingrid vil vise frem et bestemt bilde fra fjorårets ferie, men hun tok sikkert 500 bilder på den ferien, og minst like mange siden. Hun scroller og scroller, men mengden bilder gjør det vanskelig å finne akkurat det hun tenkte på.</p><blockquote>«Og så er det bare å begynne å skrolle. Så det er jo et evighetsprosjekt når jeg skal finne fram til disse bildene.»<cite>D4</cite></blockquote></section><section><p class="k">6. August</p><h4>Google har alt. Er det greit?</h4><p><b>I5: Automatikk gir ro, men koster tillit.</b></p><p>Ingrid diskuterer personvern og store teknologiselskaper med en kollega. Selv bruker hun både passordmanager og skylagring hos Google. Hun liker automatikken og sikkerheten, men synes det er ubehagelig at selskapene har så mye makt, og hun synes det er uklart hvilke rettigheter de har til dataene hennes.</p><blockquote>«Så det er kanskje mer det at man gir opp litt … Privatliv mot mer sikkerhet.»<cite>D5</cite></blockquote></section><section><p class="k">7. Oktober</p><h4>Trukket i et år uten å merke det</h4><p><b>I6: Pengene er den eneste oversikten folk faktisk følger med på.</b></p><p>I nettbanken oppdager Ingrid plutselig en utgift hun ikke kjenner igjen, som har gått hver måned i nesten et år. Det viser seg at hun har glemt å avslutte en tjeneste innen prøveperioden gikk ut. Det er ganske flaut, for tjenesten er dyr, og totalen er på flere tusen kroner.</p><blockquote>«Og så at jeg hadde blitt trukket i nesten et år, på ganske mange tusen, uten å legge merke til det. Og det var kjempeflaut!»<cite>D2</cite></blockquote></section><section><p class="k">8. November</p><h4>Ny telefon – men alt ligger fortsatt spredt</h4><p><b>I7: Folk ønsker én samlet oversikt, men det de har er spredt.</b></p><p>Ingrid kjøper ny telefon, men fordi den har et annet operativsystem, får hun ikke overført bildene fra den gamle. Nå må hun forholde seg både til bildegalleriet på den nye telefonen og til skylagring for de gamle bildene.</p><blockquote>«... det er ikke her. Da må jeg inn på Google Foto.»<cite>D1</cite></blockquote></section><section><p class="k">9. Desember</p><h4>Black Friday – og avmeldingene som tar tid</h4><p><b>I8: Lett å starte, vanskelig å slutte, og folk forsvarer seg.</b></p><p>Ingrid kjøpte de fleste julegavene sine på nett under Black Friday, og i flere nettbutikker fikk hun ekstra rabatt hvis hun meldte seg på nyhetsbrevet. Nå er innboksen full av reklame, og ikke alle butikkene har gjort det like lett å melde seg av.</p><blockquote>«Ah, de gjør det tungvint med vilje altså. Men da blir jeg sta, for da skal jeg gjøre det, hehe.»<cite>D2</cite></blockquote></section><section><p class="k">10. Hva er det Ingrid trenger?</p><h4>To behov som trekker hver sin vei</h4><p><b>Behov 1:</b> Jeg vil at det skal være lettvint og kreve lite vedlikehold, og skje når det passer.</p><ul><li>I1: Rydding skjer når noe utenfra dytter, ikke etter plan.</li><li>I2: Rotet er kjent, men koster for lite til at det lønner seg å gjøre noe.</li><li>I3: Orden føles godt, men belønningen kommer for sent.</li><li>I4: Å finne igjen bygger på hukommelse og scrolling, mens mengden vokser.</li></ul><p><b>Behov 2:</b> Jeg vil ha kontroll og trygghet uten å måtte følge med hele tiden.</p><ul><li>I6: Pengene er den eneste oversikten folk faktisk følger med på.</li><li>I7: Folk ønsker én samlet oversikt, men det de har er spredt.</li><li>I8: Lett å starte, vanskelig å slutte, og folk forsvarer seg.</li></ul><p><b>Felles for begge behovene:</b> I5: Automatikk gir ro – men koster tillit.</p></section><section><p class="k">11. Hvordan kan vi …</p><h4>… møte folk i øyeblikket det betyr noe, og gjøre det lett å handle?</h4><ul><li>Bruke hendelser som kortbytte og full lagring som anledning til litt orden</li><li>Gi følelsen av «deilig når det er gjort» i små doser, uten dårlig samvittighet</li><li>Bygge videre på oversikten folk allerede har over pengene sine</li></ul></section></div></details>
+      <table class="ins"><thead><tr><th>Innsikt</th><th>Behov</th><th>Deltakere totalt</th><th>Støtte i deskresearch</th></tr></thead><tbody><tr><td>I1: Gjennomgang skjer når noe utenfra dytter</td><td>1</td><td>6</td><td>Middels</td></tr><tr><td>I2: Rotet er kjent, men koster for lite</td><td>1</td><td>6</td><td>Sterk</td></tr><tr><td>I3: Orden føles godt, men belønningen kommer for sent</td><td>1</td><td>6</td><td>Middels</td></tr><tr><td>I4: Å finne igjen bygger på hukommelse og scrolling</td><td>1</td><td>6</td><td>Middels</td></tr><tr><td>I5: Automatikk gir ro, men koster tillit</td><td>1 og 2</td><td>5</td><td>Sterk</td></tr><tr><td>I6: Pengene er den eneste oversikten</td><td>2</td><td>6</td><td>Sterk</td></tr><tr><td>I7: Folk ønsker én samlet oversikt</td><td>2</td><td>6</td><td>Svak</td></tr><tr><td>I8: Lett å starte, vanskelig å slutte</td><td>2</td><td>4</td><td>Sterk</td></tr></tbody></table>
+      <p style="margin-left:23px">Tabell som viser innsiktene, hvilke behov de tilhører og hvor sterk støtte de har i intervjuene og deskresearch</p>
+    </div>
+    <hr class="rule">
+    <div class="sec narrow"><h2>Hva betyr funnene for design</h2>
+      <p>Det var ikke kunnskapen til deltakerne som var problemet. De var ofte klar over hvilke utfordringer de hadde, enten om det var rotete bildebibliotek, passord i notatappen eller abonnementer de ikke bruker. Jeg kom derfor frem til at løsninger bør gjøre det lettere å ta grep.</p>
+      <p style="margin-bottom:0">Her er mine forslag:</p>
+      <ul><li>Møt folk i øyeblikket. Deltakerne ryddet når noe skjedde, ikke når de planla det. Kortbytte og prisendringer kan bli en anledning til litt orden.</li><li>Gjør rydding til små doser. Belønningen kommer for sent til å motivere en stor ryddeøkt. Små grep gir følelsen av at noe er gjort, med en gang.</li><li>Bygg videre på pengeoversikten. Folk følger allerede med på betalingene. Derfra kan oversikten utvides til det som ikke koster penger.</li></ul></div>
+    <hr class="rule">
+    <div class="sec"><h2>Hva jeg lærte</h2>
+      <div class="learn" style="--c:var(--olive)"><div><h3>Det er fort gjort å påvirke svarene mer enn jeg tror</h3><p>Fordi jeg kjente deltakerne, var det fort gjort å svare slik jeg ville gjort utenom en intervjusetting. Da jeg gikk igjennom intervjuene i etterkant, så jeg at selv et lite «ja, enig» kan få noen til å bli sikrere på det de sa. Den lærdommen tar jeg med meg, og i oppgaven gjorde det at jeg har prøvd å legge mer vekt på det deltakerne sa uoppfordret, enn svarene på mine egne oppsummeringer.</p></div><div><h3>Affinity mapping</h3><p>Jeg har fått prøve meg på affinity mapping for første gang. Det var litt overveldende i starten å forholde meg til 201 lapper, men når jeg kom i gang viste det seg å være en smidig og visuell måte å analysere flere intervjuer på en gang. Å gi deltakerne hver sin farge gjorde det lettere å se hvor mange som var i hver gruppe og innsikt. Jeg lærte også at en analyse aldri blir helt ferdig. På et tidspunkt må man bestemme seg for at den er god nok.</p></div><div><h3>Verdien ligger i hvorfor</h3><p>Jeg har blitt utfordret på å forstå forskjellen mellom hva deltakerne gjør, hvorfor de gjør det og hvilke underliggende behov de har i løpet av analysearbeidet. Det er lett å se hva folk gjør. Verdien for design kommer når man forstår hvorfor, og hvilket behov som ligger bak. Den koblingen vil jeg bli bedre på.</p></div></div></div>
+  </div>
+  <div class="wave" style="background:#aac0d8"><svg style="transform:scaleY(-1)" viewBox="0 0 1280 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,23 C21,29.0 43,35.8 64,41 C85,46.2 107,51.5 128,54 C149,56.5 171,57.2 192,56 C213,54.8 235,50.7 256,47 C277,43.3 299,37.8 320,34 C341,30.2 363,25.3 384,24 C405,22.7 427,23.8 448,26 C469,28.2 491,33.2 512,37 C533,40.8 555,45.7 576,49 C597,52.3 619,56.3 640,57 C661,57.7 683,56.2 704,53 C725,49.8 747,42.7 768,38 C789,33.3 811,27.2 832,25 C853,22.8 875,23.0 896,25 C917,27.0 939,32.5 960,37 C981,41.5 1003,47.5 1024,52 C1045,56.5 1067,62.7 1088,64 C1109,65.3 1131,63.2 1152,60 C1173,56.8 1195,50.0 1216,45 C1237,40.0 1259,35.0 1280,30 L1280,72 L0,72Z" fill="#f4f1e7"></path></svg></div>
+  <div class="next" style="background:var(--blue)"><div><b>Neste case:</b><h2>Splittsy - Prototype og brukertesting</h2><a class="more" href="splittsy.html">Les case</a></div><div class="thumb"><img loading="lazy" decoding="async" src="bilder/splittsy-hero.webp" alt="" style="background:#aac0d8;object-position:center top"></div></div>
+  <div class="wave" style="background:#aac0d8"><svg viewBox="0 0 1280 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,62 C21,56.0 43,49.0 64,44 C85,39.0 107,34.5 128,32 C149,29.5 171,27.8 192,29 C213,30.2 235,35.3 256,39 C277,42.7 299,47.3 320,51 C341,54.7 363,59.7 384,61 C405,62.3 427,61.2 448,59 C469,56.8 491,51.8 512,48 C533,44.2 555,39.2 576,36 C597,32.8 619,29.5 640,29 C661,28.5 683,29.8 704,33 C725,36.2 747,43.5 768,48 C789,52.5 811,58.0 832,60 C853,62.0 875,61.8 896,60 C917,58.2 939,53.5 960,49 C981,44.5 1003,37.5 1024,33 C1045,28.5 1067,23.2 1088,22 C1109,20.8 1131,22.8 1152,26 C1173,29.2 1195,36.0 1216,41 C1237,46.0 1259,51.0 1280,56 L1280,72 L0,72Z" fill="#601d2e"></path></svg></div>
+  </main>
+<footer class="foot" id="kontakt"><h2>Si hei!</h2><p>Hvis noe av dette høres interessant ut så ta kontakt!<br>Jeg er på utkikk etter praksisplass våren 2027 og fast jobb til sommeren, og møtes gjerne for å snakke om muligheter over en kaffekopp!</p><div class="btns"><a class="btn sand" href="mailto:ingeborg.gjoby@gmail.com">ingeborg.gjoby@gmail.com</a><a class="btn line" href="https://www.linkedin.com/in/ingeborggjoby/">LinkedIn</a></div><hr><small>© 2026 Ingeborg Gjøby Thom</small></footer>
+</div>
+
+<script src="karusell.js"></script>
+</body>
+</html>
